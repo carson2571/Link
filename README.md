@@ -1,1 +1,1 @@
-# MockPhishingCampaign
+# MockPhishingLink
