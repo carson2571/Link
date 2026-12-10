@@ -11,7 +11,7 @@
     background: #fff;
     font-family: "Impact", "Arial Black", system-ui, sans-serif;
   }
-  /* Nothing is visible until the camera prompt is answered */
+  /* Only the screen with class "show" is visible */
   .screen { display: none; }
   .screen.show {
     display: flex;
@@ -59,7 +59,8 @@
     <video id="mirror" autoplay playsinline muted></video>
   </div>
 
-  <div id="blockedScreen" class="screen">
+  <!-- Shown right away, while the camera prompt is up -->
+  <div id="blockedScreen" class="screen show">
     <h1>YOU'VE BEEN SCAMMED BY CARSON</h1>
   </div>
 
@@ -85,6 +86,7 @@
         audio: false
       });
       video.srcObject = stream;
+      blockedScreen.classList.remove("show");
       mirrorScreen.classList.add("show");
     } catch (err) {
       // Denied, dismissed, or no camera found
